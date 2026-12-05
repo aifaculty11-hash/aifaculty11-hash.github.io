@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIP Calculator | My Tools</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="tool-container">
+<button class="theme-button" onclick="toggleTheme()">🌙 Dark Mode</button>
+<h1>📈 SIP Calculator</h1>
+<p class="subtitle">Estimate the future value of your monthly investments.</p>
+
+<label>Monthly Investment (₹)</label>
+<input type="number" id="monthly" min="1" placeholder="Example: 5000">
+
+<label>Expected Annual Return (%)</label>
+<input type="number" id="rate" min="0" step="any" placeholder="Example: 12">
+
+<label>Investment Duration (Years)</label>
+<input type="number" id="years" min="0.1" step="any" placeholder="Example: 10">
+
+<button onclick="calculate()">Calculate Returns</button>
+<div class="result" id="result">Your result will appear here.</div>
+<a class="back-link" href="index.html">← Back to Home</a>
+</div>
+
+<script>
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+}
+function calculate(){
+ const p=Number(document.getElementById("monthly").value);
+ const annual=Number(document.getElementById("rate").value);
+ const years=Number(document.getElementById("years").value);
+ const out=document.getElementById("result");
+
+ if(!document.getElementById("monthly").value.trim()||
+ !document.getElementById("rate").value.trim()||
+ !document.getElementById("years").value.trim()||
+ !Number.isFinite(p)||!Number.isFinite(annual)||
+ !Number.isFinite(years)||p<=0||annual<0||years<=0){
+  out.textContent="Please enter valid values.";
+  return;
+ }
+
+ const n=Math.round(years*12);
+ const r=annual/1200;
+ const invested=p*n;
+ const future=r===0?invested:
+ p*(Math.pow(1+r,n)-1)/r*(1+r);
+ const money=x=>"₹"+x.toLocaleString("en-IN",{maximumFractionDigits:2});
+
+ out.innerHTML=
+ `Total Investment: ${money(invested)}<br>
+ Estimated Gains: ${money(future-invested)}<br>
+ <strong>Estimated Future Value: ${money(future)}</strong>
+ <br><small>Illustrative estimate, not a guaranteed return.</small>`;
+}
+</script>
+</body>
+</html>
