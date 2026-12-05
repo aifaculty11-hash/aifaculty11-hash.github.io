@@ -1,15 +1,19 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="description" content="Kintu Rajpopat - Personal Portfolio and Online Tools Hub">
 
-    <title>Kintu Rajpopat | Personal Tools Hub</title>
+    <title>Kintu Rajpopat | Portfolio & Tools</title>
 
     <style>
+
+        /* GENERAL SETTINGS */
+
         * {
             margin: 0;
             padding: 0;
@@ -22,151 +26,210 @@
 
         body {
             font-family: Arial, sans-serif;
-            background: #0d1117;
-            color: white;
-            line-height: 1.6;
+            background: #ffffff;
+            color: #263b50;
+            line-height: 1.7;
         }
+
+        /* NAVIGATION */
 
         nav {
             display: flex;
             justify-content: space-between;
-            padding: 20px 8%;
-            background: #161b22;
             align-items: center;
+            padding: 20px 8%;
+            background: #f0faf5;
+            border-bottom: 1px solid #d9eee2;
             flex-wrap: wrap;
             gap: 15px;
         }
 
         nav h2 {
-            color: #58a6ff;
+            color: #2476b9;
         }
 
         nav div {
             display: flex;
-            gap: 20px;
+            gap: 25px;
             flex-wrap: wrap;
         }
 
         nav a {
-            color: white;
+            color: #286b91;
             text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
         }
 
         nav a:hover {
-            color: #58a6ff;
+            color: #55a978;
         }
+
+        /* WELCOME SECTION */
 
         header {
             text-align: center;
             padding: 100px 20px;
+            background: linear-gradient(
+                135deg,
+                #eef9f3,
+                #edf6ff
+            );
         }
 
         header h1 {
             font-size: 45px;
-            color: #58a6ff;
+            color: #2476b9;
             margin-bottom: 15px;
         }
 
         header p {
-            color: #c9d1d9;
+            color: #52738b;
             font-size: 19px;
             margin-bottom: 15px;
         }
 
+        /* BUTTONS */
+
+        .btn {
+            display: inline-block;
+            padding: 12px 26px;
+            background: #55a978;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 12px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #398b5d;
+            transform: translateY(-2px);
+        }
+
+        /* COMMON SECTIONS */
+
         section {
-            padding: 55px 10%;
+            padding: 65px 10%;
             text-align: center;
         }
 
         section h2 {
-            color: #58a6ff;
+            color: #2476b9;
             margin-bottom: 25px;
-            font-size: 30px;
+            font-size: 31px;
         }
 
+        /* CONTENT CARDS */
+
         .card {
-            background: #161b22;
+            background: #f4fbf7;
             padding: 30px;
             margin: 15px auto;
-            max-width: 650px;
+            max-width: 700px;
             border-radius: 12px;
-            border: 1px solid #30363d;
+            border: 1px solid #d9eee2;
+        }
+
+        .card h3 {
+            color: #2476b9;
+            margin-bottom: 12px;
         }
 
         .card p {
-            color: #c9d1d9;
+            color: #526b7e;
+        }
+
+        /* TOOLS SECTION */
+
+        #tools {
+            background: #f4f9ff;
+        }
+
+        .tools-intro {
+            color: #526b7e;
+            margin-bottom: 30px;
         }
 
         .tools-container {
-            max-width: 900px;
+            max-width: 950px;
             margin: auto;
+
             display: grid;
-            grid-template-columns: repeat(
-                auto-fit,
-                minmax(260px, 1fr)
-            );
-            gap: 20px;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(260px, 1fr));
+
+            gap: 24px;
         }
 
         .tool-card {
-            background: #161b22;
-            border: 1px solid #30363d;
-            border-radius: 12px;
-            padding: 30px 20px;
-            transition: transform 0.3s;
+            background: #ffffff;
+            border: 1px solid #d8e9f4;
+            border-radius: 14px;
+            padding: 32px 22px;
+
+            box-shadow: 0 4px 15px rgba(40, 90, 120, 0.06);
+
+            transition: 0.3s;
         }
 
         .tool-card:hover {
             transform: translateY(-5px);
-            border-color: #58a6ff;
+            border-color: #76c49a;
+            box-shadow: 0 8px 22px rgba(40, 90, 120, 0.10);
         }
 
         .tool-icon {
-            font-size: 38px;
+            font-size: 45px;
             margin-bottom: 12px;
         }
 
         .tool-card h3 {
-            color: white;
-            margin-bottom: 10px;
+            color: #2476b9;
+            margin-bottom: 12px;
+            font-size: 21px;
         }
 
         .tool-card p {
-            color: #c9d1d9;
+            color: #617789;
             margin-bottom: 15px;
         }
 
         .tool-tag {
             display: inline-block;
-            background: #1f6feb;
-            color: white;
-            padding: 4px 10px;
+            background: #e1f5e9;
+            color: #267a4b;
+            padding: 5px 13px;
             border-radius: 20px;
             font-size: 12px;
-            margin-bottom: 12px;
+            font-weight: bold;
+            margin-bottom: 14px;
         }
 
-        .btn {
-            display: inline-block;
-            padding: 12px 25px;
-            background: #238636;
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-            transition: background 0.3s;
-            margin-top: 10px;
+        .coming-soon {
+            background: #e8f2fc;
+            color: #2476b9;
         }
 
-        .btn:hover {
-            background: #2ea043;
+        /* CONTACT SECTION */
+
+        #contact {
+            background: #ffffff;
         }
+
+        /* FOOTER */
 
         footer {
             text-align: center;
-            padding: 25px;
-            background: #161b22;
-            color: #8b949e;
+            padding: 28px 15px;
+            background: #edf8f2;
+            color: #52738b;
+            border-top: 1px solid #d9eee2;
         }
+
+        /* MOBILE RESPONSIVE */
 
         @media (max-width: 600px) {
 
@@ -177,11 +240,15 @@
 
             nav div {
                 justify-content: center;
-                gap: 14px;
+                gap: 15px;
+            }
+
+            nav a {
+                font-size: 14px;
             }
 
             header {
-                padding: 70px 15px;
+                padding: 75px 18px;
             }
 
             header h1 {
@@ -193,7 +260,7 @@
             }
 
             section {
-                padding: 45px 6%;
+                padding: 48px 6%;
             }
 
             section h2 {
@@ -201,16 +268,21 @@
             }
 
             .card {
-                padding: 22px;
+                padding: 23px;
+            }
+
+            .tool-card {
+                padding: 26px 18px;
             }
         }
 
     </style>
+
 </head>
 
 <body>
 
-    <!-- Navigation -->
+    <!-- NAVIGATION -->
 
     <nav>
 
@@ -218,22 +290,25 @@
 
         <div>
             <a href="#about">About Me</a>
+
             <a href="#skills">Skills</a>
+
             <a href="#tools">My Tools</a>
+
             <a href="#contact">Contact</a>
         </div>
 
     </nav>
 
 
-    <!-- Welcome Section -->
+    <!-- WELCOME SECTION -->
 
     <header>
 
         <h1>Hello, I'm Kintu Rajpopat!</h1>
 
         <p>
-            Welcome to my personal portfolio and tools website.
+            Welcome to my personal portfolio and online tools website.
         </p>
 
         <p>
@@ -243,7 +318,7 @@
     </header>
 
 
-    <!-- About Me -->
+    <!-- ABOUT ME -->
 
     <section id="about">
 
@@ -253,9 +328,13 @@
 
             <p>
                 Hello! I am Kintu Rajpopat.
+
                 I am passionate about learning new technologies,
                 developing my skills and exploring the world
                 of programming.
+
+                I enjoy creating useful digital tools and
+                applications that make everyday tasks easier.
             </p>
 
         </div>
@@ -263,7 +342,7 @@
     </section>
 
 
-    <!-- Skills -->
+    <!-- SKILLS -->
 
     <section id="skills">
 
@@ -272,7 +351,7 @@
         <div class="card">
 
             <p>
-                HTML | CSS | JavaScript | Python | GitHub
+                HTML | CSS | JavaScript | Python
             </p>
 
         </div>
@@ -280,40 +359,45 @@
     </section>
 
 
-    <!-- My Tools -->
+    <!-- MY TOOLS -->
 
     <section id="tools">
 
         <h2>My Tools</h2>
 
-        <p style="color:#c9d1d9; margin-bottom:25px;">
+        <p class="tools-intro">
 
-            Explore useful online tools developed and shared by me.
+            Explore useful online tools and applications
+            developed and shared by me.
 
         </p>
 
         <div class="tools-container">
 
-            <!-- Tax Calculator -->
+
+            <!-- TAX CALCULATOR -->
 
             <div class="tool-card">
 
                 <div class="tool-icon">🧮</div>
 
-                <span class="tool-tag">Available</span>
+                <span class="tool-tag">
+                    Available
+                </span>
 
                 <h3>Income Tax Calculator</h3>
 
                 <p>
-                    Calculate income tax, compare Old and New Tax
-                    Regimes, explore deductions and estimate
+                    Calculate income tax, compare Old and New
+                    Tax Regimes, explore deductions and estimate
                     your tax liability.
                 </p>
 
-                <a class="btn"
-                   href="https://aifaculty11-hash.github.io/Tax-Calculator/"
-                   target="_blank"
-                   rel="noopener noreferrer">
+                <a
+                    class="btn"
+                    href="https://aifaculty11-hash.github.io/Tax-Calculator/"
+                    target="_blank"
+                    rel="noopener noreferrer">
 
                     Open Tax Calculator ↗
 
@@ -321,13 +405,16 @@
 
             </div>
 
-            <!-- Future Tools -->
+
+            <!-- FUTURE TOOLS -->
 
             <div class="tool-card">
 
                 <div class="tool-icon">🚀</div>
 
-                <span class="tool-tag">Coming Soon</span>
+                <span class="tool-tag coming-soon">
+                    Coming Soon
+                </span>
 
                 <h3>More Tools</h3>
 
@@ -338,22 +425,27 @@
 
             </div>
 
+
         </div>
 
     </section>
 
 
-    <!-- Contact -->
+    <!-- CONTACT -->
 
     <section id="contact">
 
-        <h2>Contact Me</h2>
+        <h2>Thank You!</h2>
 
         <div class="card">
 
+            <h3>Thank You for Visiting</h3>
+
             <p>
-                Thank you for visiting my personal website.
-                More useful tools are coming soon!
+                I appreciate your interest in my website.
+
+                Keep exploring my tools section for useful
+                applications and new additions.
             </p>
 
         </div>
@@ -361,7 +453,7 @@
     </section>
 
 
-    <!-- Footer -->
+    <!-- FOOTER -->
 
     <footer>
 
@@ -372,4 +464,5 @@
     </footer>
 
 </body>
+
 </html>
