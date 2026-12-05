@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Code Generator | My Tools</title>
+<link rel="stylesheet" href="style.css">
+<style>
+#qrcode{
+ display:flex;
+ justify-content:center;
+ margin:22px auto;
+ overflow-wrap:anywhere;
+}
+#qrcode canvas,#qrcode img{
+ max-width:100%;
+ height:auto;
+}
+</style>
+</head>
+<body>
+<div class="tool-container">
+<button class="theme-button" onclick="toggleTheme()">🌙 Dark Mode</button>
+<h1>📱 QR Code Generator</h1>
+<p class="subtitle">Create downloadable QR codes for text and website links.</p>
+
+<label>Enter Text or Website URL</label>
+<textarea id="content" rows="4" placeholder="https://example.com"></textarea>
+
+<button onclick="generateQR()">Generate QR Code</button>
+
+<div id="qrcode"></div>
+
+<button id="download" onclick="downloadQR()" hidden>
+Download QR Code PNG
+</button>
+
+<a class="back-link" href="index.html">← Back to Home</a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+}
+
+function generateQR(){
+ const text=document.getElementById("content").value.trim();
+ const area=document.getElementById("qrcode");
+ const download=document.getElementById("download");
+
+ area.innerHTML="";
+ download.hidden=true;
+
+ if(!text){
+  alert("Please enter text or a URL.");
+  return;
+ }
+
+ if(typeof QRCode==="undefined"){
+  area.textContent="QR library unavailable. Check your internet connection.";
+  return;
+ }
+
+ new QRCode(area,{
+  text:text,
+  width:240,
+  height:240,
+  correctLevel:QRCode.CorrectLevel.M
+ });
+
+ download.hidden=false;
+}
+
+function downloadQR(){
+ const area=document.getElementById("qrcode");
+ const canvas=area.querySelector("canvas");
+ const img=area.querySelector("img");
+ let url;
+
+ if(canvas){
+  url=canvas.toDataURL("image/png");
+ }else if(img&&img.src.startsWith("data:image/")){
+  url=img.src;
+ }else{
+  alert("Please generate a QR code first.");
+  return;
+ }
+
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="my-qr-code.png";
+ a.click();
+}
+</script>
+</body>
+</html>
