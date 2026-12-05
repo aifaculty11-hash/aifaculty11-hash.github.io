@@ -4,136 +4,266 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QR Code Generator | My Tools</title>
-<link rel="stylesheet" href="style.css">
 <style>
-#qrcode{
- display:flex;
- justify-content:center;
- margin:22px auto;
- overflow-wrap:anywhere;
+*, *::before, *::after {
+ box-sizing: border-box;
 }
-#qrcode canvas,#qrcode img{
- max-width:100%;
- height:auto;
- border-radius:6px;
+body {
+ margin: 0;
+ padding: 24px 16px;
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+ background: #f4f6f9;
+ color: #1e242b;
+ transition: background 0.25s ease, color 0.25s ease;
 }
-.tabs{
- display:flex;
- gap:10px;
- margin-bottom:20px;
+body.dark {
+ background: #12151a;
+ color: #f1f5f9;
 }
-.tab-btn{
- flex:1;
- padding:10px;
- border:1px solid #ccc;
- background:transparent;
- color:inherit;
- border-radius:6px;
- cursor:pointer;
- font-weight:600;
- transition:all 0.2s ease;
+.tool-container {
+ position: relative;
+ max-width: 540px;
+ margin: 0 auto;
+ padding: 28px 24px;
+ background: #ffffff;
+ border-radius: 14px;
+ box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+ text-align: center;
 }
-.tab-btn.active{
- background:#007bff;
- color:#fff;
- border-color:#007bff;
+body.dark .tool-container {
+ background: #1c2129;
+ box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
-.form-section{
- display:none;
- text-align:left;
+.theme-button {
+ position: static;
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ float: right;
+ padding: 7px 12px;
+ font-size: 13px;
+ font-weight: 600;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ background: #f8fafc;
+ color: #1e242b;
+ cursor: pointer;
 }
-.form-section.active{
- display:block;
+body.dark .theme-button {
+ background: #272e3a;
+ color: #f1f5f9;
+ border-color: #3b4556;
 }
-.form-group{
- margin-bottom:14px;
- text-align:left;
+h1 {
+ clear: both;
+ margin: 8px 0 6px;
+ font-size: 26px;
 }
-.form-group label{
- display:block;
- margin-bottom:5px;
- font-weight:500;
+.subtitle {
+ margin: 0 0 22px;
+ font-size: 14px;
+ color: #64748b;
 }
-.form-group input,.form-group select{
- width:100%;
- padding:10px;
- border:1px solid #ccc;
- border-radius:6px;
- box-sizing:border-box;
- font-family:inherit;
- font-size:14px;
+body.dark .subtitle {
+ color: #94a3b8;
 }
-.phone-row{
- display:flex;
- gap:8px;
- align-items:center;
+.tabs {
+ display: flex;
+ gap: 10px;
+ margin-bottom: 20px;
 }
-.phone-row select{
- width:auto;
- min-width:132px;
- flex-shrink:0;
+.tab-btn {
+ flex: 1;
+ padding: 10px 12px;
+ border: 1px solid #cbd5e1;
+ background: transparent;
+ color: inherit;
+ border-radius: 8px;
+ cursor: pointer;
+ font-weight: 600;
+ font-size: 14px;
+ transition: all 0.2s ease;
 }
-.phone-row .custom-code-input{
- width:96px;
- flex-shrink:0;
+body.dark .tab-btn {
+ border-color: #3b4556;
 }
-.phone-row .phone-number-input{
- flex:1;
- min-width:0;
+.tab-btn.active {
+ background: #007bff;
+ color: #ffffff;
+ border-color: #007bff;
 }
-.customization-grid{
- display:grid;
- grid-template-columns:repeat(3, 1fr);
- gap:10px;
- margin-bottom:16px;
- text-align:left;
+.form-section {
+ display: none;
+ text-align: left;
 }
-.color-picker-wrap{
- display:flex;
- align-items:center;
- gap:8px;
- border:1px solid #ccc;
- border-radius:6px;
- padding:5px 8px;
- height:40px;
- box-sizing:border-box;
- background:#fff;
+.form-section.active {
+ display: block;
 }
-.color-picker-wrap input[type="color"]{
- width:30px;
- height:28px;
- padding:0;
- border:none;
- background:transparent;
- cursor:pointer;
+.form-group {
+ margin-bottom: 14px;
+ text-align: left;
 }
-.color-hex{
- font-size:13px;
- font-family:monospace;
- text-transform:uppercase;
- color:#111;
+.form-group label {
+ display: block;
+ margin-bottom: 6px;
+ font-weight: 600;
+ font-size: 14px;
 }
-@media (max-width: 520px){
- .customization-grid{
-  grid-template-columns:1fr;
+.form-group input,
+.form-group select,
+.form-group textarea {
+ width: 100%;
+ padding: 10px 12px;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ background: #ffffff;
+ color: #1e242b;
+ font-family: inherit;
+ font-size: 14px;
+ resize: vertical;
+}
+body.dark .form-group input,
+body.dark .form-group select,
+body.dark .form-group textarea {
+ background: #272e3a;
+ color: #f1f5f9;
+ border-color: #3b4556;
+}
+.phone-row {
+ display: flex;
+ gap: 8px;
+ align-items: center;
+}
+.phone-row select {
+ width: auto;
+ min-width: 138px;
+ flex-shrink: 0;
+}
+.phone-row .custom-code-input {
+ width: 96px;
+ flex-shrink: 0;
+}
+.phone-row .phone-number-input {
+ flex: 1;
+ min-width: 0;
+}
+.customization-grid {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 10px;
+ margin-bottom: 18px;
+ text-align: left;
+}
+.color-picker-wrap {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ padding: 5px 8px;
+ height: 40px;
+ background: #ffffff;
+}
+body.dark .color-picker-wrap {
+ background: #272e3a;
+ border-color: #3b4556;
+}
+.color-picker-wrap input[type="color"] {
+ width: 30px;
+ height: 28px;
+ padding: 0;
+ border: none;
+ background: transparent;
+ cursor: pointer;
+}
+.color-hex {
+ font-size: 13px;
+ font-family: monospace;
+ text-transform: uppercase;
+ color: #1e242b;
+}
+body.dark .color-hex {
+ color: #f1f5f9;
+}
+@media (max-width: 520px) {
+ .customization-grid {
+  grid-template-columns: 1fr;
+ }
+ .phone-row {
+  flex-wrap: wrap;
+ }
+ .phone-row select {
+  flex: 1;
+  min-width: 120px;
+ }
+ .phone-row .custom-code-input {
+  width: 90px;
+ }
+ .phone-row .phone-number-input {
+  flex-basis: 100%;
  }
 }
-body.dark .form-group input,body.dark .form-group select,body.dark .color-picker-wrap{
- background:#2b2b2b;
- color:#fff;
- border-color:#444;
+.primary-btn {
+ width: 100%;
+ padding: 12px 16px;
+ border: none;
+ border-radius: 8px;
+ background: #16a34a;
+ color: #ffffff;
+ font-size: 15px;
+ font-weight: 600;
+ cursor: pointer;
+ transition: background 0.2s ease;
 }
-body.dark .color-hex{
- color:#fff;
+.primary-btn:hover {
+ background: #15803d;
 }
-body.dark .tab-btn{
- border-color:#444;
+#qrcode {
+ display: flex;
+ justify-content: center;
+ margin: 22px auto;
+ overflow-wrap: anywhere;
+}
+#qrcode canvas,
+#qrcode img {
+ max-width: 100%;
+ height: auto;
+ border-radius: 8px;
+}
+#download {
+ width: 100%;
+ padding: 11px 16px;
+ border: none;
+ border-radius: 8px;
+ background: #007bff;
+ color: #ffffff;
+ font-size: 14px;
+ font-weight: 600;
+ cursor: pointer;
+ transition: background 0.2s ease;
+}
+#download:hover {
+ background: #0062cc;
+}
+.back-link {
+ display: inline-block;
+ margin-top: 20px;
+ color: #007bff;
+ text-decoration: none;
+ font-weight: 500;
+ font-size: 14px;
+}
+body.dark .back-link {
+ color: #60a5fa;
+}
+.back-link:hover {
+ text-decoration: underline;
 }
 </style>
 </head>
 <body>
 <div class="tool-container">
-<button class="theme-button" onclick="toggleTheme()">🌙 Dark Mode</button>
+<button type="button" class="theme-button" onclick="toggleTheme()">🌙 Dark Mode</button>
 <h1>📱 QR Code Generator</h1>
 <p class="subtitle">Create downloadable QR codes for links, text, and contact cards.</p>
 
@@ -214,11 +344,11 @@ body.dark .tab-btn{
  </div>
 </div>
 
-<button onclick="generateQR()">Generate QR Code</button>
+<button type="button" class="primary-btn" onclick="generateQR()">Generate QR Code</button>
 
 <div id="qrcode"></div>
 
-<button id="download" onclick="downloadQR()" hidden>
+<button type="button" id="download" onclick="downloadQR()" hidden>
 Download QR Code PNG
 </button>
 
