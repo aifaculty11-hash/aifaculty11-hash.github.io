@@ -1,0 +1,135 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 25px 16px;
+  font-family: Arial, sans-serif;
+  background: #f3f8ff;
+  color: #31516f;
+  transition: background .2s, color .2s;
+}
+
+.tool-container {
+  max-width: 550px;
+  margin: 35px auto;
+  padding: 30px;
+  background: white;
+  border: 1px solid #d5e5f7;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(30,80,130,.06);
+}
+
+h1 {
+  color: #2878c7;
+  text-align: center;
+}
+
+.subtitle {
+  text-align: center;
+  color: #647c94;
+  line-height: 1.6;
+}
+
+label {
+  display: block;
+  margin-top: 17px;
+  font-weight: 600;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+  border: 1px solid #ccd8e5;
+  border-radius: 8px;
+  font-size: 16px;
+  background: white;
+  color: #31516f;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 18px;
+  border: none;
+  border-radius: 8px;
+  background: #50a879;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #36865e;
+}
+
+.result {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 10px;
+  background: #eef7ff;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.back-link {
+  display: block;
+  margin-top: 22px;
+  text-align: center;
+  color: #2878c7;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.theme-button {
+  display: block;
+  width: auto;
+  margin: 0 0 15px auto;
+  padding: 9px 15px;
+  background: #2878c7;
+}
+
+body.dark {
+  background: #142337;
+  color: #e5edf7;
+}
+
+body.dark .tool-container {
+  background: #20344b;
+  border-color: #39536f;
+}
+
+body.dark .subtitle {
+  color: #c0d0e0;
+}
+
+body.dark input,
+body.dark select,
+body.dark textarea {
+  background: #17283c;
+  color: white;
+  border-color: #526b85;
+}
+
+body.dark .result {
+  background: #17283c;
+  color: white;
+}
+
+@media(max-width: 500px) {
+  .tool-container {
+    padding: 22px 17px;
+    margin: 15px auto;
+  }
+}
