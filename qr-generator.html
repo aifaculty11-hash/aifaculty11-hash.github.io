@@ -70,11 +70,11 @@
 }
 .phone-row select{
  width:auto;
- min-width:128px;
+ min-width:132px;
  flex-shrink:0;
 }
 .phone-row .custom-code-input{
- width:92px;
+ width:96px;
  flex-shrink:0;
 }
 .phone-row .phone-number-input{
@@ -97,6 +97,7 @@
  padding:5px 8px;
  height:40px;
  box-sizing:border-box;
+ background:#fff;
 }
 .color-picker-wrap input[type="color"]{
  width:30px;
@@ -110,6 +111,7 @@
  font-size:13px;
  font-family:monospace;
  text-transform:uppercase;
+ color:#111;
 }
 @media (max-width: 520px){
  .customization-grid{
@@ -120,6 +122,9 @@ body.dark .form-group input,body.dark .form-group select,body.dark .color-picker
  background:#2b2b2b;
  color:#fff;
  border-color:#444;
+}
+body.dark .color-hex{
+ color:#fff;
 }
 body.dark .tab-btn{
  border-color:#444;
@@ -236,15 +241,12 @@ function updateColorLabel(inputId, labelId){
 function switchTab(mode){
  currentMode = mode;
 
- // Update tab button active states
  document.getElementById("tab-link").classList.toggle("active", mode === "link");
  document.getElementById("tab-contact").classList.toggle("active", mode === "contact");
 
- // Show/hide sections
  document.getElementById("section-link").classList.toggle("active", mode === "link");
  document.getElementById("section-contact").classList.toggle("active", mode === "contact");
 
- // Reset QR output when switching modes
  document.getElementById("qrcode").innerHTML = "";
  document.getElementById("download").hidden = true;
 }
@@ -266,7 +268,6 @@ function formatPhoneWithCode(){
 
  if(!rawPhone) return "";
 
- // If user already typed a leading + in the phone input, keep their full international number
  if(rawPhone.startsWith("+")){
   return rawPhone;
  }
@@ -314,12 +315,10 @@ function generateQR(){
    return;
   }
 
-  // Split name into First and Last for proper vCard N field formatting
   const nameParts = name.split(" ");
   const firstName = nameParts[0] || "";
   const lastName = nameParts.slice(1).join(" ") || "";
 
-  // Build standard vCard 3.0 string
   let vcard = [
    "BEGIN:VCARD",
    "VERSION:3.0",
