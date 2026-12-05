@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Counter | My Tools</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.stats{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+ margin-top:20px;
+}
+.stat{
+ padding:17px;
+ background:#eef7ff;
+ border-radius:10px;
+ text-align:center;
+}
+.stat strong{
+ display:block;
+ color:#2878c7;
+ font-size:25px;
+ margin-top:8px;
+}
+body.dark .stat{background:#17283c}
+</style>
+</head>
+<body>
+<div class="tool-container">
+<button class="theme-button" onclick="toggleTheme()">🌙 Dark Mode</button>
+<h1>📝 Word Counter</h1>
+<p class="subtitle">Count words and characters in your text instantly.</p>
+
+<textarea id="text" rows="9" placeholder="Start typing or paste your text here..." oninput="countText()"></textarea>
+
+<div class="stats">
+<div class="stat">Words<strong id="words">0</strong></div>
+<div class="stat">Characters<strong id="chars">0</strong></div>
+<div class="stat">Without Spaces<strong id="noSpaces">0</strong></div>
+<div class="stat">Sentences<strong id="sentences">0</strong></div>
+<div class="stat">Paragraphs<strong id="paragraphs">0</strong></div>
+<div class="stat">Reading Time<strong id="reading">0 min</strong></div>
+</div>
+
+<button onclick="clearText()">Clear Text</button>
+<a class="back-link" href="index.html">← Back to Home</a>
+</div>
+
+<script>
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+}
+
+function countText(){
+ const text=document.getElementById("text").value;
+ const trimmed=text.trim();
+ const words=trimmed?trimmed.split(/\s+/u).length:0;
+ const sentences=trimmed?
+ (trimmed.match(/[^.!?]+[.!?]+|[^.!?]+$/gu)||[])
+ .filter(x=>x.trim()).length:0;
+ const paragraphs=text.split(/\n\s*\n/).filter(x=>x.trim()).length;
+
+ document.getElementById("words").textContent=words;
+ document.getElementById("chars").textContent=text.length;
+ document.getElementById("noSpaces").textContent=text.replace(/\s/g,"").length;
+ document.getElementById("sentences").textContent=sentences;
+ document.getElementById("paragraphs").textContent=paragraphs;
+ document.getElementById("reading").textContent=
+ words?Math.ceil(words/200)+" min":"0 min";
+}
+
+function clearText(){
+ document.getElementById("text").value="";
+ countText();
+}
+</script>
+</body>
+</html>
