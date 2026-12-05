@@ -4,317 +4,486 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="description" content="Kintu Rajpopat - Personal Portfolio and Online Tools Hub">
-
     <meta name="author" content="Kintu Rajpopat">
-
     <title>Kintu Rajpopat | Portfolio & Online Tools</title>
 
-    <!-- External CSS -->
-    <link rel="stylesheet" href="style.css">
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+    <style>
+        :root {
+            --bg-main: #ffffff;
+            --bg-subtle: #f8fafc;
+            --primary-blue: #0284c7;
+            --primary-blue-dark: #0369a1;
+            --light-green: #10b981;
+            --light-green-bg: #ecfdf5;
+            --light-green-text: #047857;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* NAVIGATION */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h2 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.75rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        /* HERO / WELCOME SECTION */
+        header {
+            text-align: center;
+            padding: 5.5rem 1.5rem 4.5rem;
+            background: radial-gradient(circle at top, #f0f9ff 0%, #ffffff 70%);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tagline-pill {
+            display: inline-block;
+            background-color: var(--light-green-bg);
+            color: var(--light-green-text);
+            border: 1px solid #a7f3d0;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.35rem 1rem;
+            border-radius: 999px;
+            margin-bottom: 1.25rem;
+            letter-spacing: 0.3px;
+        }
+
+        header h1 {
+            font-size: clamp(2.2rem, 5vw, 3.4rem);
+            font-weight: 800;
+            color: var(--primary-blue);
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+        }
+
+        header p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 6px rgba(2, 132, 199, 0.2);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-blue-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(2, 132, 199, 0.28);
+        }
+
+        /* SECTIONS */
+        section {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 4.5rem 1.5rem;
+        }
+
+        section h2 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-align: center;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.5px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            font-size: 1.05rem;
+        }
+
+        /* GENERIC CARD */
+        .card {
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 2rem;
+            max-width: 780px;
+            margin: 1.5rem auto 0;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* SKILLS BADGES */
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.85rem;
+            margin-top: 1.5rem;
+        }
+
+        .skill-badge {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            color: var(--primary-blue);
+            font-weight: 600;
+            padding: 0.6rem 1.35rem;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .skill-badge:hover {
+            border-color: var(--light-green);
+            color: var(--light-green-text);
+            background-color: var(--light-green-bg);
+            transform: translateY(-2px);
+        }
+
+        /* TOOLS GRID */
+        .tools-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .tool-card {
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.25s ease;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-blue);
+            box-shadow: 0 12px 24px rgba(2, 132, 199, 0.1);
+        }
+
+        .tool-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.1rem;
+        }
+
+        .tool-icon {
+            font-size: 1.8rem;
+            background: #f0f9ff;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+        }
+
+        .tool-tag {
+            background-color: var(--light-green-bg);
+            color: var(--light-green-text);
+            border: 1px solid #a7f3d0;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+        }
+
+        .tool-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 0.6rem;
+        }
+
+        .tool-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .tool-card .btn {
+            width: 100%;
+            background-color: var(--bg-subtle);
+            color: var(--primary-blue);
+            border: 1px solid #bae6fd;
+            box-shadow: none;
+        }
+
+        .tool-card .btn:hover {
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            border-color: var(--primary-blue);
+        }
+
+        /* CONTACT / THANK YOU */
+        #contact .card {
+            background: linear-gradient(135deg, #f0f9ff 0%, #ecfdf5 100%);
+            border-color: #bae6fd;
+        }
+
+        #contact h3 {
+            color: var(--light-green-text);
+            font-size: 1.35rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            background-color: var(--bg-subtle);
+        }
+
+        /* MOBILE RESPONSIVENESS */
+        @media (max-width: 640px) {
+            nav {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+            .nav-links {
+                gap: 1.1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
     <!-- NAVIGATION -->
-
     <nav>
-
         <h2>Kintu Rajpopat</h2>
-
-        <div>
+        <div class="nav-links">
             <a href="#about">About Me</a>
             <a href="#skills">Skills</a>
             <a href="#tools">My Tools</a>
             <a href="#contact">Contact</a>
         </div>
-
     </nav>
 
-
     <!-- WELCOME SECTION -->
-
     <header>
-
+        <span class="tagline-pill">Learning • Exploring • Creating</span>
         <h1>Hello, I'm Kintu Rajpopat!</h1>
-
         <p>
-            Welcome to my personal portfolio and online tools website.
+            Welcome to my personal portfolio and online tools hub—built to make everyday calculations and digital tasks simple.
         </p>
-
-        <p>
-            Learning | Exploring | Creating
-        </p>
-
-        <a href="#tools" class="btn">
-            Explore My Tools
-        </a>
-
+        <a href="#tools" class="btn">Explore My Tools ↓</a>
     </header>
 
-
     <!-- ABOUT ME -->
-
     <section id="about">
-
         <h2>About Me</h2>
-
         <div class="card">
-
             <p>
-                Hello! I am Kintu Rajpopat.
-
-                I am passionate about learning new technologies,
-                developing my skills and exploring the world
-                of programming.
-
-                I enjoy creating useful digital tools and
-                applications that make everyday tasks easier.
+                Hello! I am <strong>Kintu Rajpopat</strong>. I am passionate about learning new technologies, developing my skills, and exploring the world of programming. I enjoy creating useful digital tools and applications that make everyday tasks easier.
             </p>
-
         </div>
-
     </section>
-
 
     <!-- SKILLS -->
-
     <section id="skills">
-
         <h2>My Skills</h2>
-
-        <div class="card">
-
-            <p>
-                HTML | CSS | JavaScript | Python
-            </p>
-
+        <div class="skills-list">
+            <span class="skill-badge">HTML</span>
+            <span class="skill-badge">CSS</span>
+            <span class="skill-badge">JavaScript</span>
+            <span class="skill-badge">Python</span>
         </div>
-
     </section>
 
-
     <!-- MY TOOLS -->
-
     <section id="tools">
-
         <h2>My Online Tools</h2>
-
-        <p class="tools-intro">
-            Explore useful online calculators and applications
-            developed and shared by me.
+        <p class="section-subtitle">
+            Explore useful online calculators and applications developed and shared by me.
         </p>
 
         <div class="tools-container">
 
-
             <!-- INCOME TAX CALCULATOR -->
-
             <div class="tool-card">
-
-                <div class="tool-icon">💰</div>
-
-                <span class="tool-tag">
-                    Available
-                </span>
-
+                <div class="tool-header">
+                    <div class="tool-icon">💰</div>
+                    <span class="tool-tag">● Available</span>
+                </div>
                 <h3>Income Tax Calculator</h3>
-
                 <p>
-                    Calculate income tax, compare Old and New
-                    Tax Regimes, explore deductions and estimate
-                    your tax liability.
+                    Calculate income tax, compare Old and New Tax Regimes, explore deductions, and estimate your tax liability.
                 </p>
-
-                <a
-                    class="btn"
-                    href="https://aifaculty11-hash.github.io/Tax-Calculator/"
-                    target="_blank"
-                    rel="noopener noreferrer">
-
+                <a class="btn" href="https://aifaculty11-hash.github.io/Tax-Calculator/" target="_blank" rel="noopener noreferrer">
                     Open Tax Calculator ↗
-
                 </a>
-
             </div>
-
 
             <!-- GST CALCULATOR -->
-
             <div class="tool-card">
-
-                <div class="tool-icon">🧮</div>
-
-                <span class="tool-tag">Available</span>
-
+                <div class="tool-header">
+                    <div class="tool-icon">🧮</div>
+                    <span class="tool-tag">● Available</span>
+                </div>
                 <h3>GST Calculator</h3>
-
                 <p>
-                    Calculate GST amounts, add or remove GST
-                    and find the total price including tax.
+                    Calculate GST amounts, add or remove GST, and find the total price including tax.
                 </p>
-
-                <a href="gst-calculator.html" class="btn">
-                    Open GST Calculator
-                </a>
-
+                <a href="gst-calculator.html" class="btn">Open GST Calculator →</a>
             </div>
-
 
             <!-- LOAN CALCULATOR -->
-
             <div class="tool-card">
-
-                <div class="tool-icon">🏦</div>
-
-                <span class="tool-tag">Available</span>
-
+                <div class="tool-header">
+                    <div class="tool-icon">🏦</div>
+                    <span class="tool-tag">● Available</span>
+                </div>
                 <h3>Loan Calculator</h3>
-
                 <p>
-                    Calculate monthly EMI, total interest
-                    and total loan repayment based on
-                    loan amount, interest rate and tenure.
+                    Calculate monthly EMI, total interest, and total loan repayment based on loan amount, interest rate, and tenure.
                 </p>
-
-                <a href="loan-calculator.html" class="btn">
-                    Open Loan Calculator
-                </a>
-
+                <a href="loan-calculator.html" class="btn">Open Loan Calculator →</a>
             </div>
-
 
             <!-- QR CODE GENERATOR -->
-
             <div class="tool-card">
-
-                <div class="tool-icon">📱</div>
-
-                <span class="tool-tag">Available</span>
-
+                <div class="tool-header">
+                    <div class="tool-icon">📱</div>
+                    <span class="tool-tag">● Available</span>
+                </div>
                 <h3>QR Code Generator</h3>
-
                 <p>
-                    Generate QR codes for text, website URLs
-                    and other information quickly and easily.
+                    Generate QR codes for text, website URLs, and other information quickly and easily.
                 </p>
-
-                <a href="qr-generator.html" class="btn">
-                    Open QR Generator
-                </a>
-
+                <a href="qr-generator.html" class="btn">Open QR Generator →</a>
             </div>
-
 
             <!-- SIP CALCULATOR -->
-
             <div class="tool-card">
-
-                <div class="tool-icon">📈</div>
-
-                <span class="tool-tag">Available</span>
-
+                <div class="tool-header">
+                    <div class="tool-icon">📈</div>
+                    <span class="tool-tag">● Available</span>
+                </div>
                 <h3>SIP Calculator</h3>
-
                 <p>
-                    Estimate your SIP investment returns,
-                    total invested amount and potential
-                    wealth creation over time.
+                    Estimate your SIP investment returns, total invested amount, and potential wealth creation over time.
                 </p>
-
-                <a href="sip-calculator.html" class="btn">
-                    Open SIP Calculator
-                </a>
-
+                <a href="sip-calculator.html" class="btn">Open SIP Calculator →</a>
             </div>
-
 
             <!-- UNIT CONVERTER -->
-
             <div class="tool-card">
-
-                <div class="tool-icon">📏</div>
-
-                <span class="tool-tag">Available</span>
-
+                <div class="tool-header">
+                    <div class="tool-icon">📏</div>
+                    <span class="tool-tag">● Available</span>
+                </div>
                 <h3>Unit Converter</h3>
-
                 <p>
-                    Convert different measurement units
-                    quickly and easily using this
-                    simple online converter.
+                    Convert different measurement units quickly and easily using this simple online converter.
                 </p>
-
-                <a href="unit-converter.html" class="btn">
-                    Open Unit Converter
-                </a>
-
+                <a href="unit-converter.html" class="btn">Open Unit Converter →</a>
             </div>
-
 
             <!-- WORD COUNTER -->
-
             <div class="tool-card">
-
-                <div class="tool-icon">📝</div>
-
-                <span class="tool-tag">Available</span>
-
+                <div class="tool-header">
+                    <div class="tool-icon">📝</div>
+                    <span class="tool-tag">● Available</span>
+                </div>
                 <h3>Word Counter</h3>
-
                 <p>
-                    Count words, characters and spaces
-                    in your text instantly.
-                    Useful for writing and content creation.
+                    Count words, characters, and spaces in your text instantly. Useful for writing and content creation.
                 </p>
-
-                <a href="word-counter.html" class="btn">
-                    Open Word Counter
-                </a>
-
+                <a href="word-counter.html" class="btn">Open Word Counter →</a>
             </div>
 
-
         </div>
-
     </section>
-
 
     <!-- CONTACT -->
-
     <section id="contact">
-
         <h2>Thank You!</h2>
-
         <div class="card">
-
             <h3>Thank You for Visiting</h3>
-
             <p>
-                I appreciate your interest in my website.
-
-                Keep exploring my online tools section
-                for useful applications and new additions.
+                I appreciate your interest in my website. Keep exploring my online tools section for useful applications and new additions.
             </p>
-
         </div>
-
     </section>
 
-
     <!-- FOOTER -->
-
     <footer>
-
-        <p>
-            © 2026 Kintu Rajpopat | All Rights Reserved
-        </p>
-
+        <p>© 2026 Kintu Rajpopat | All Rights Reserved</p>
     </footer>
 
-
 </body>
-
 </html>
