@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GST Calculator | My Tools</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="tool-container">
+<button class="theme-button" onclick="toggleTheme()">🌙 Dark Mode</button>
+<h1>🧾 GST Calculator</h1>
+<p class="subtitle">Calculate GST quickly and easily.</p>
+
+<label>Amount (₹)</label>
+<input type="number" id="amount" min="0" step="any" placeholder="Enter amount">
+
+<label>GST Rate</label>
+<select id="rate">
+<option value="5">5%</option>
+<option value="12">12%</option>
+<option value="18" selected>18%</option>
+<option value="28">28%</option>
+</select>
+
+<label>Price Type</label>
+<select id="mode">
+<option value="exclusive">GST Exclusive</option>
+<option value="inclusive">GST Inclusive</option>
+</select>
+
+<label>Tax Type</label>
+<select id="tax">
+<option value="intra">CGST + SGST (Within State)</option>
+<option value="inter">IGST (Inter-State)</option>
+</select>
+
+<button onclick="calculate()">Calculate GST</button>
+<div class="result" id="result">Your result will appear here.</div>
+
+<a class="back-link" href="index.html">← Back to Home</a>
+</div>
+
+<script>
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+}
+function calculate(){
+ const raw=document.getElementById("amount").value;
+ const amount=Number(raw);
+ const rate=Number(document.getElementById("rate").value);
+ const mode=document.getElementById("mode").value;
+ const tax=document.getElementById("tax").value;
+ const out=document.getElementById("result");
+
+ if(!raw.trim() || !Number.isFinite(amount) || amount<0){
+  out.textContent="Please enter a valid amount.";
+  return;
+ }
+
+ const base=mode==="exclusive"?amount:amount/(1+rate/100);
+ const gst=base*rate/100;
+ const total=base+gst;
+ const money=n=>"₹"+n.toLocaleString("en-IN",{maximumFractionDigits:2});
+
+ out.innerHTML=
+ `Taxable Amount: ${money(base)}<br>
+ GST (${rate}%): ${money(gst)}<br>
+ ${tax==="intra"?
+ `CGST: ${money(gst/2)}<br>SGST: ${money(gst/2)}`:
+ `IGST: ${money(gst)}`}<br>
+ <strong>Total Amount: ${money(total)}</strong>`;
+}
+</script>
+</body>
+</html>
