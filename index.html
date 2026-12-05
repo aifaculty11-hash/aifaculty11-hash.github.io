@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="description" content="Kintu Rajpopat's personal portfolio and collection of useful web tools.">
+
     <title>Kintu Rajpopat | Portfolio</title>
 
     <style>
@@ -14,6 +16,10 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: Arial, sans-serif;
             background: #0d1117;
@@ -21,22 +27,39 @@
             line-height: 1.6;
         }
 
+        /* Navigation */
+
         nav {
             display: flex;
             justify-content: space-between;
             padding: 20px 8%;
             background: #161b22;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
         }
 
         nav h2 {
             color: #58a6ff;
         }
 
+        nav div {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
         nav a {
             color: white;
             text-decoration: none;
+            transition: color 0.3s;
         }
+
+        nav a:hover {
+            color: #58a6ff;
+        }
+
+        /* Header */
 
         header {
             text-align: center;
@@ -52,8 +75,10 @@
         header p {
             color: #c9d1d9;
             font-size: 19px;
-            margin-bottom: 25px;
+            margin-bottom: 15px;
         }
+
+        /* Buttons */
 
         .btn {
             display: inline-block;
@@ -62,7 +87,15 @@
             color: white;
             text-decoration: none;
             border-radius: 8px;
+            transition: background 0.3s;
+            margin-top: 10px;
         }
+
+        .btn:hover {
+            background: #2ea043;
+        }
+
+        /* Sections */
 
         section {
             padding: 55px 10%;
@@ -75,6 +108,8 @@
             font-size: 30px;
         }
 
+        /* Cards */
+
         .card {
             background: #161b22;
             padding: 30px;
@@ -82,11 +117,76 @@
             max-width: 650px;
             border-radius: 12px;
             border: 1px solid #30363d;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: #58a6ff;
+        }
+
+        .card h3 {
+            color: white;
+            margin-bottom: 12px;
         }
 
         .card p {
             color: #c9d1d9;
         }
+
+        /* Tools Section */
+
+        .tools-container {
+            max-width: 900px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .tool-card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 30px 20px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            border-color: #58a6ff;
+        }
+
+        .tool-icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .tool-card h3 {
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .tool-card p {
+            color: #c9d1d9;
+            margin-bottom: 15px;
+        }
+
+        .tool-card .btn {
+            margin-top: 5px;
+        }
+
+        .tool-tag {
+            display: inline-block;
+            background: #1f6feb;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        /* Footer */
 
         footer {
             text-align: center;
@@ -95,26 +195,79 @@
             color: #8b949e;
         }
 
+        /* Mobile Responsive */
+
         @media (max-width: 600px) {
+
+            nav {
+                flex-direction: column;
+                padding: 18px 5%;
+            }
+
+            nav div {
+                justify-content: center;
+                gap: 14px;
+            }
+
+            nav a {
+                font-size: 14px;
+            }
+
+            header {
+                padding: 70px 15px;
+            }
+
             header h1 {
                 font-size: 32px;
             }
 
-            nav {
-                padding: 15px 5%;
+            header p {
+                font-size: 16px;
+            }
+
+            section {
+                padding: 45px 6%;
+            }
+
+            section h2 {
+                font-size: 26px;
+            }
+
+            .card {
+                padding: 22px;
+            }
+
+            .tool-card {
+                padding: 25px 15px;
             }
         }
+
     </style>
 </head>
 
 <body>
 
+    <!-- Navigation -->
+
     <nav>
+
         <h2>Kintu Rajpopat</h2>
-        <a href="#about">About Me</a>
+
+        <div>
+            <a href="#about">About Me</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#tools">My Tools</a>
+            <a href="#contact">Contact</a>
+        </div>
+
     </nav>
 
+
+    <!-- Welcome Section -->
+
     <header>
+
         <h1>Hello, I'm Kintu Rajpopat!</h1>
 
         <p>
@@ -127,73 +280,181 @@
 
         <a class="btn"
            href="https://github.com/aifaculty11-hash"
-           target="_blank">
+           target="_blank"
+           rel="noopener noreferrer">
+
             Visit My GitHub
+
         </a>
+
     </header>
 
+
+    <!-- About Me -->
+
     <section id="about">
+
         <h2>About Me</h2>
 
         <div class="card">
+
             <p>
                 Hello! I am Kintu Rajpopat.
                 I am passionate about learning new technologies,
                 developing my skills and exploring the world
                 of programming.
             </p>
+
         </div>
+
     </section>
 
-    <section>
+
+    <!-- Skills -->
+
+    <section id="skills">
+
         <h2>My Skills</h2>
 
         <div class="card">
+
             <p>
                 HTML | CSS | JavaScript | Python | GitHub
             </p>
+
         </div>
+
     </section>
 
-    <section>
+
+    <!-- Projects -->
+
+    <section id="projects">
+
         <h2>My Projects</h2>
 
         <div class="card">
+
             <h3>My GitHub Projects</h3>
 
             <p>
                 Explore my projects and coding journey.
             </p>
 
-            <br>
-
             <a class="btn"
                href="https://github.com/aifaculty11-hash"
-               target="_blank">
+               target="_blank"
+               rel="noopener noreferrer">
+
                 View My Repositories
+
             </a>
+
         </div>
+
     </section>
 
-    <section>
+
+    <!-- My Tools -->
+
+    <section id="tools">
+
+        <h2>My Tools</h2>
+
+        <p style="color:#c9d1d9; margin-bottom:25px;">
+
+            Explore useful online tools created and developed by me.
+
+        </p>
+
+        <div class="tools-container">
+
+
+            <!-- Tax Calculator -->
+
+            <div class="tool-card">
+
+                <div class="tool-icon">🧮</div>
+
+                <span class="tool-tag">Available</span>
+
+                <h3>Income Tax Calculator</h3>
+
+                <p>
+                    Calculate income tax, compare Old and New Tax
+                    Regimes, explore deductions and estimate
+                    your tax liability.
+                </p>
+
+                <a class="btn"
+                   href="https://aifaculty11-hash.github.io/Tax-Calculator/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Open Tax Calculator ↗
+
+                </a>
+
+            </div>
+
+
+            <!-- Future Tool -->
+
+            <div class="tool-card">
+
+                <div class="tool-icon">🚀</div>
+
+                <span class="tool-tag">Coming Soon</span>
+
+                <h3>More Tools</h3>
+
+                <p>
+                    More useful online tools and applications
+                    will be added here soon.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- Contact -->
+
+    <section id="contact">
+
         <h2>Contact Me</h2>
 
         <div class="card">
+
             <p>
                 Connect with me through GitHub.
             </p>
 
-            <br>
-
             <a class="btn"
-               href="https://github.com/aifaculty11-hash">
+               href="https://github.com/aifaculty11-hash"
+               target="_blank"
+               rel="noopener noreferrer">
+
                 Contact Me
+
             </a>
+
         </div>
+
     </section>
 
+
+    <!-- Footer -->
+
     <footer>
-        <p>© 2026 Kintu Rajpopat | All Rights Reserved</p>
+
+        <p>
+            © 2026 Kintu Rajpopat | All Rights Reserved
+        </p>
+
     </footer>
 
 </body>
