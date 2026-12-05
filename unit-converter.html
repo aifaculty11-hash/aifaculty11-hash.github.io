@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit Converter | My Tools</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="tool-container">
+<button class="theme-button" onclick="toggleTheme()">🌙 Dark Mode</button>
+<h1>📏 Unit Converter</h1>
+<p class="subtitle">Convert length, weight, temperature and storage.</p>
+
+<label>Category</label>
+<select id="category" onchange="updateUnits()">
+<option value="length">Length</option>
+<option value="weight">Weight</option>
+<option value="temperature">Temperature</option>
+<option value="storage">Digital Storage</option>
+</select>
+
+<label>Enter Value</label>
+<input type="number" id="value" placeholder="Enter a number">
+
+<label>From</label>
+<select id="from"></select>
+
+<label>To</label>
+<select id="to"></select>
+
+<button onclick="convert()">Convert</button>
+<div class="result" id="result">Your converted value will appear here.</div>
+<a class="back-link" href="index.html">← Back to Home</a>
+</div>
+
+<script>
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+}
+
+const units={
+ length:{
+  "Meters":1,"Kilometers":1000,"Centimeters":0.01,
+  "Millimeters":0.001,"Feet":0.3048,"Inches":0.0254
+ },
+ weight:{
+  "Kilograms":1,"Grams":0.001,"Milligrams":0.000001,
+  "Pounds":0.45359237,"Ounces":0.028349523125
+ },
+ storage:{
+  "Bytes":1,"KB":1024,"MB":1048576,
+  "GB":1073741824,"TB":1099511627776
+ },
+ temperature:{
+  "Celsius":1,"Fahrenheit":1,"Kelvin":1
+ }
+};
+
+function updateUnits(){
+ const category=document.getElementById("category").value;
+ const names=Object.keys(units[category]);
+
+ ["from","to"].forEach(id=>{
+  document.getElementById(id).innerHTML=
+  names.map(x=>`<option value="${x}">${x}</option>`).join("");
+ });
+ document.getElementById("to").selectedIndex=1;
+}
+
+function convert(){
+ const raw=document.getElementById("value").value;
+ const v=Number(raw);
+ const category=document.getElementById("category").value;
+ const from=document.getElementById("from").value;
+ const to=document.getElementById("to").value;
+ const out=document.getElementById("result");
+
+ if(!raw.trim()||!Number.isFinite(v)){
+  out.textContent="Please enter a valid number.";
+  return;
+ }
+
+ let answer;
+
+ if(category==="temperature"){
+  let c=from==="Celsius"?v:
+   from==="Fahrenheit"?(v-32)*5/9:v-273.15;
+  answer=to==="Celsius"?c:
+   to==="Fahrenheit"?c*9/5+32:c+273.15;
+ }else{
+  answer=v*units[category][from]/units[category][to];
+ }
+
+ out.textContent=
+ `${v} ${from} = ${answer.toLocaleString("en-IN",{maximumFractionDigits:8})} ${to}`;
+}
+updateUnits();
+</script>
+</body>
+</html>
