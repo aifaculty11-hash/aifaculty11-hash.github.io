@@ -15,6 +15,7 @@
 #qrcode canvas,#qrcode img{
  max-width:100%;
  height:auto;
+ border-radius:6px;
 }
 .tabs{
  display:flex;
@@ -46,13 +47,14 @@
 }
 .form-group{
  margin-bottom:14px;
+ text-align:left;
 }
 .form-group label{
  display:block;
  margin-bottom:5px;
  font-weight:500;
 }
-.form-group input{
+.form-group input,.form-group select{
  width:100%;
  padding:10px;
  border:1px solid #ccc;
@@ -61,7 +63,60 @@
  font-family:inherit;
  font-size:14px;
 }
-body.dark .form-group input{
+.phone-row{
+ display:flex;
+ gap:8px;
+ align-items:center;
+}
+.phone-row select{
+ width:auto;
+ min-width:128px;
+ flex-shrink:0;
+}
+.phone-row .custom-code-input{
+ width:92px;
+ flex-shrink:0;
+}
+.phone-row .phone-number-input{
+ flex:1;
+ min-width:0;
+}
+.customization-grid{
+ display:grid;
+ grid-template-columns:repeat(3, 1fr);
+ gap:10px;
+ margin-bottom:16px;
+ text-align:left;
+}
+.color-picker-wrap{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ border:1px solid #ccc;
+ border-radius:6px;
+ padding:5px 8px;
+ height:40px;
+ box-sizing:border-box;
+}
+.color-picker-wrap input[type="color"]{
+ width:30px;
+ height:28px;
+ padding:0;
+ border:none;
+ background:transparent;
+ cursor:pointer;
+}
+.color-hex{
+ font-size:13px;
+ font-family:monospace;
+ text-transform:uppercase;
+}
+@media (max-width: 520px){
+ .customization-grid{
+  grid-template-columns:1fr;
+ }
+}
+body.dark .form-group input,body.dark .form-group select,body.dark .color-picker-wrap{
  background:#2b2b2b;
  color:#fff;
  border-color:#444;
@@ -99,7 +154,23 @@ body.dark .tab-btn{
  </div>
  <div class="form-group">
   <label for="contact-phone">Contact Number *</label>
-  <input type="tel" id="contact-phone" placeholder="+91 98765 43210">
+  <div class="phone-row">
+   <select id="country-code" aria-label="Country Code" onchange="handleCountryCodeChange()">
+    <option value="+91" selected>🇮🇳 +91 (India)</option>
+    <option value="+1">🇺🇸 +1 (United States)</option>
+    <option value="+44">🇬🇧 +44 (United Kingdom)</option>
+    <option value="+971">🇦🇪 +971 (UAE)</option>
+    <option value="+61">🇦🇺 +61 (Australia)</option>
+    <option value="+49">🇩🇪 +49 (Germany)</option>
+    <option value="+33">🇫🇷 +33 (France)</option>
+    <option value="+81">🇯🇵 +81 (Japan)</option>
+    <option value="+65">🇸🇬 +65 (Singapore)</option>
+    <option value="+1-CA">🇨🇦 +1 (Canada)</option>
+    <option value="custom">✏️ Manual Code</option>
+   </select>
+   <input type="text" id="custom-country-code" class="custom-code-input" placeholder="+91" aria-label="Manual Country Code" hidden>
+   <input type="tel" id="contact-phone" class="phone-number-input" placeholder="98765 43210">
+  </div>
  </div>
  <div class="form-group">
   <label for="contact-email">Mail ID</label>
@@ -108,6 +179,33 @@ body.dark .tab-btn{
  <div class="form-group">
   <label for="contact-linkedin">LinkedIn Profile URL</label>
   <input type="url" id="contact-linkedin" placeholder="https://linkedin.com/in/johndoe">
+ </div>
+</div>
+
+<!-- Customization Options: Colors & Size -->
+<div class="customization-grid">
+ <div class="form-group" style="margin-bottom:0;">
+  <label for="qr-fg-color">Foreground Color</label>
+  <div class="color-picker-wrap">
+   <input type="color" id="qr-fg-color" value="#000000" oninput="updateColorLabel('qr-fg-color', 'fg-hex')">
+   <span id="fg-hex" class="color-hex">#000000</span>
+  </div>
+ </div>
+ <div class="form-group" style="margin-bottom:0;">
+  <label for="qr-bg-color">Background Color</label>
+  <div class="color-picker-wrap">
+   <input type="color" id="qr-bg-color" value="#ffffff" oninput="updateColorLabel('qr-bg-color', 'bg-hex')">
+   <span id="bg-hex" class="color-hex">#FFFFFF</span>
+  </div>
+ </div>
+ <div class="form-group" style="margin-bottom:0;">
+  <label for="qr-size">QR Code Size</label>
+  <select id="qr-size">
+   <option value="160">Small (160×160)</option>
+   <option value="240" selected>Medium (240×240)</option>
+   <option value="320">Large (320×320)</option>
+   <option value="400">Extra Large (400×400)</option>
+  </select>
  </div>
 </div>
 
@@ -130,6 +228,11 @@ function toggleTheme(){
  document.body.classList.toggle("dark");
 }
 
+function updateColorLabel(inputId, labelId){
+ const val = document.getElementById(inputId).value.toUpperCase();
+ document.getElementById(labelId).textContent = val;
+}
+
 function switchTab(mode){
  currentMode = mode;
 
@@ -146,9 +249,49 @@ function switchTab(mode){
  document.getElementById("download").hidden = true;
 }
 
+function handleCountryCodeChange(){
+ const select = document.getElementById("country-code");
+ const customInput = document.getElementById("custom-country-code");
+ const isCustom = select.value === "custom";
+
+ customInput.hidden = !isCustom;
+ if(isCustom){
+  customInput.focus();
+ }
+}
+
+function formatPhoneWithCode(){
+ const selectValue = document.getElementById("country-code").value;
+ const rawPhone = document.getElementById("contact-phone").value.trim();
+
+ if(!rawPhone) return "";
+
+ // If user already typed a leading + in the phone input, keep their full international number
+ if(rawPhone.startsWith("+")){
+  return rawPhone;
+ }
+
+ let code = "";
+ if(selectValue === "custom"){
+  code = document.getElementById("custom-country-code").value.trim();
+  if(code && !code.startsWith("+")){
+   code = "+" + code;
+  }
+ } else if(selectValue === "+1-CA"){
+  code = "+1";
+ } else {
+  code = selectValue;
+ }
+
+ return code ? `${code} ${rawPhone}` : rawPhone;
+}
+
 function generateQR(){
  const area = document.getElementById("qrcode");
  const download = document.getElementById("download");
+ const fgColor = document.getElementById("qr-fg-color").value;
+ const bgColor = document.getElementById("qr-bg-color").value;
+ const size = parseInt(document.getElementById("qr-size").value, 10) || 240;
  let qrData = "";
 
  area.innerHTML = "";
@@ -162,7 +305,7 @@ function generateQR(){
   }
  } else {
   const name = document.getElementById("contact-name").value.trim();
-  const phone = document.getElementById("contact-phone").value.trim();
+  const phone = formatPhoneWithCode();
   const email = document.getElementById("contact-email").value.trim();
   const linkedin = document.getElementById("contact-linkedin").value.trim();
 
@@ -199,8 +342,10 @@ function generateQR(){
 
  new QRCode(area, {
   text: qrData,
-  width: 240,
-  height: 240,
+  width: size,
+  height: size,
+  colorDark: fgColor,
+  colorLight: bgColor,
   correctLevel: QRCode.CorrectLevel.M
  });
 
